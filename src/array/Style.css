@@ -1,0 +1,16 @@
+input{
+    background-color: white;
+    height: 30px;
+    color: black;
+    border-radius: 5px;
+}
+
+.submit{
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    width: 100px;
+    font-weight: bold;
+    
+    background-color: green;
+}
