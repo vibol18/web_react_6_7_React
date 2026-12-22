@@ -1,0 +1,15 @@
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: rgb(67, 63, 63);
+    position: fixed;
+    width: 58.5%;
+    top: 0;
+}
+.menu{
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    font-weight: 700;
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Navbar from "../comonent/Navbar";
 
 function Array() {
     const [name,setName] = useState([
@@ -8,6 +9,7 @@ function Array() {
     
   return (
     <div>
+        <Navbar/>
         <table border={1}>
             {name.map(n=>(
                 <tr>
