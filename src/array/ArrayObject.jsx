@@ -10,8 +10,15 @@ function ArrayObject() {
     function handleSubmit(e){
         e.preventDefault();
         console.log(id);
+        const newUser ={
+            id:id,
+            name:name,
+            gender:gender,
+            age:age
+        }
+        //spread operator
+        setUser([...users,newUser])
         
-
     }
     //array Object
 
@@ -21,19 +28,11 @@ function ArrayObject() {
         {id:2,name:"Visal",age:43,gender:"male"},
         {id:3,name:"hour",age:12,gender:"Male"}
     ])
-    const addUser = ()=>{
-        const newUser ={
-            id:4,
-            name:"Menghong",
-            gender:"male",
-            age:18
-        }
-        setUser([...users,newUser])
-    }
+        
   return (
-    <div>
+    <div style={{paddingTop:"100px"}}>
         <form action="" style={{
-            backgroundColor:"white",
+            backgroundColor:"wheat",
             display:"flex",
             flexDirection:"column",
             width:"400px",
@@ -45,26 +44,26 @@ function ArrayObject() {
             boxShadow:"5px 5px 5px green"
         }} onSubmit={handleSubmit}>
             <input type="text" placeholder="Enter Id" onChange={(e)=>setId(e.target.value)}/>
-            <input type="text" placeholder="Enter Name"/>
-            <input type="text" placeholder="Enter Age"/>
-            <input type="text" placeholder="Enter Gender"/>
+            <input type="text" placeholder="Enter Name" onChange={(e)=>setName(e.target.value)}/>
+            <input type="text" placeholder="Enter Age" onChange={(e)=>setAge(e.target.value)}/>
+            <input type="text" placeholder="Enter Gender" onChange={(e)=>setGender(e.target.value)}/>
             <button type="submit" className="submit">Add Now</button>
         </form>
-        <table border={1} style={{width:'100%'}}>
+        <table border={1} style={{width:'50%',margin:"auto"}}>
             <thead>
                 <tr style={{
                     backgroundColor:"black"
                 }}>
-                    <th>ID</th>
-                    <th>NAME</th>
-                    <th>Age</th>
-                    <th>Gender</th>
+                    <th style={{color:"white"}}>ID</th>
+                    <th style={{color:"white"}}>NAME</th>
+                    <th style={{color:"white"}}>Age</th>
+                    <th style={{color:"white"}}>Gender</th>
                 </tr>
             </thead>
             <tbody>
                 {users.map(u=>(
                     <tr>
-                        <td>{u.id}</td>
+                        <td >{u.id}</td>
                         <td>{u.name}</td>
                         <td>{u.age}</td>
                         <td>{u.gender}</td>
@@ -72,7 +71,6 @@ function ArrayObject() {
                 ))}
             </tbody>
         </table>
-        <button onClick={addUser}>Add</button>
     </div>
   )
 }

@@ -4,7 +4,9 @@ nav{
     justify-content: space-around;
     background-color: rgb(67, 63, 63);
     position: fixed;
-    width: 58.5%;
+    width: 100%;
+    padding-bottom: 30px;
+    padding-top: 30px;
     top: 0;
 }
 .menu{
