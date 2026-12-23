@@ -12,7 +12,6 @@ function ArrayObject({search=""}) {
     ])
     function handleSubmit(e){
         e.preventDefault();
-        console.log(id);
         const newUser ={
             id:id,
             name:name,
@@ -25,12 +24,11 @@ function ArrayObject({search=""}) {
     }
     //array Object
     
-   
-        
     const filterUser = users.filter(u=>{
         const query = search.toLowerCase();
         return(
-            u.name.includes(query)
+            u.name.includes(query)||
+            u.gender.includes(query)
         )
     })
 
