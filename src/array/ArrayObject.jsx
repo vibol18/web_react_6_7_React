@@ -1,12 +1,15 @@
 import { useState } from "react";
 import  "./Style.css";
-function ArrayObject() {
-
+function ArrayObject({search=""}) {
     const [id,setId] = useState(0)
     const [name,setName] =useState("")
     const[age,setAge] = useState(0)
     const[gender,setGender] = useState("")
-
+     const [users,setUser] = useState([
+        {id:1,name:"Satya",age:20,gender:"female"},
+        {id:2,name:"Visal",age:43,gender:"male"},
+        {id:3,name:"hour",age:12,gender:"Male"}
+    ])
     function handleSubmit(e){
         e.preventDefault();
         console.log(id);
@@ -21,14 +24,17 @@ function ArrayObject() {
         
     }
     //array Object
-
-
-    const [users,setUser] = useState([
-        {id:1,name:"Satya",age:20,gender:"female"},
-        {id:2,name:"Visal",age:43,gender:"male"},
-        {id:3,name:"hour",age:12,gender:"Male"}
-    ])
+    
+   
         
+    const filterUser = users.filter(u=>{
+        const query = search.toLowerCase();
+        return(
+            u.name.includes(query)
+        )
+    })
+
+
   return (
     <div style={{paddingTop:"100px"}}>
         <form action="" style={{
@@ -61,7 +67,7 @@ function ArrayObject() {
                 </tr>
             </thead>
             <tbody>
-                {users.map(u=>(
+                {filterUser.map(u=>(
                     <tr>
                         <td >{u.id}</td>
                         <td>{u.name}</td>
