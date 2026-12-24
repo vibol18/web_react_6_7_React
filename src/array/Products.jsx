@@ -14,9 +14,10 @@ function Products() {
             { id: 9, name: "Portable SSD 1TB", price: 95, category: "Storage", stock: 15 },
             { id: 10, name: "Bluetooth Speaker", price: 45, category: "Audio", stock: 30 }
         ]);
-
   return (
-    <div>Products</div>
+    <div>
+        {/* //text-truncate */}
+    </div>
   )
 }
 
