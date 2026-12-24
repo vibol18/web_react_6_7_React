@@ -31,8 +31,9 @@ function ArrayObject({search=""}) {
             u.gender.includes(query)
         )
     })
-
-
+    function handleDelete(userId){
+        setUser((prev)=>prev.filter((u)=>u.id !== userId));
+    }
   return (
     <div style={{paddingTop:"100px"}}>
         <form action="" style={{
@@ -62,6 +63,7 @@ function ArrayObject({search=""}) {
                     <th style={{color:"white"}}>NAME</th>
                     <th style={{color:"white"}}>Age</th>
                     <th style={{color:"white"}}>Gender</th>
+                    <th style={{color:"white"}}>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -71,6 +73,7 @@ function ArrayObject({search=""}) {
                         <td>{u.name}</td>
                         <td>{u.age}</td>
                         <td>{u.gender}</td>
+                        <td><button  onClick={()=>handleDelete(u.id)}>Delete</button></td>
                     </tr>
                 ))}
             </tbody>

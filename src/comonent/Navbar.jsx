@@ -6,12 +6,7 @@ function Navbar({search,setSearch,text}) {
     ])
   return (
     <nav >
-        <ul className='menu'>
-            {navbar.map(n=>(
-                <li><a >{n}</a></li>
-            ))}
-        </ul>
-
+        
         <input type="text" placeholder='Search Somthing' onChange={(e)=>setSearch(e.target.value)} value={search}/>
         <p>{text}</p>
     </nav>
